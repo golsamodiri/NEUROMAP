@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroMap</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="shell">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">N</div>
+      <div>
+        <b>NEUROMAP</b>
+        <small><strong>Golsa Modiri</strong> · Master Student in Medical Physiology</small>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <h1 id="title">CA1 <span>&amp;</span> CA3</h1>
+    </section>
+
+    <section class="layout">
+
+      <!-- TARGET SELECTOR -->
+      <nav class="menu card" id="menu" aria-label="Target selector">
+        <div class="menu-body">
+
+          <div class="menu-group">
+            <div class="menu-label">HIPPOCAMPUS</div>
+            <button type="button" class="menu-item active" data-mode="ca">
+              <b>CA1 &amp; CA3</b>
+            </button>
+          </div>
+
+          <div class="menu-group">
+            <div class="menu-label">LATERAL VENTRICLES</div>
+            <button type="button" class="menu-item" data-mode="ventricle">
+              <b>Right &amp; Left</b>
+            </button>
+          </div>
+
+        </div>
+      </nav>
+
+      <!-- MAP -->
+      <div class="anatomy card">
+
+        <div class="stage" id="stage">
+
+          <img src="rat_skull_clean.png" alt="Dorsal view of rat skull">
+
+          <svg id="map" viewBox="0 0 448 409.4" preserveAspectRatio="xMidYMid meet">
+
+            <g id="cursor" class="cursor">
+              <path id="arrow" d="M 349 136 L 229 182"/>
+              <path id="arrowHead" d="M 229 182 L 241 174 L 242 187 Z"/>
+              <circle id="focusRing" cx="223.9" cy="183.9" r="11"/>
+              <circle id="focusDot" cx="223.9" cy="183.9" r="4.3"/>
+            </g>
+
+            <g id="targetLayer"></g>
+
+          </svg>
+
+        </div>
+
+        <div class="legend" id="legend"></div>
+
+      </div>
+
+      <!-- INPUTS / RESULTS -->
+      <aside class="controls card">
+
+        <div id="entryPanel">
+
+          <h2 id="panelTitle">Bregma</h2>
+
+          <form id="form" novalidate>
+
+            <div id="bregmaInputs">
+
+              <label for="bAP">Bregma · AP <em>mm</em></label>
+              <input id="bAP" type="number" step="any" placeholder="0.00">
+
+              <label for="bML">Bregma · ML <em>mm</em></label>
+              <input id="bML" type="number" step="any" placeholder="0.00">
+
+            </div>
+
+            <div id="lambdaInputs" class="hide">
+
+              <label for="lAP">Lambda · AP <em>mm</em></label>
+              <input id="lAP" type="number" step="any" placeholder="0.00">
+
+            </div>
+
+            <div class="buttons">
+              <button type="button" id="back" class="back hide">BACK</button>
+              <button type="submit" class="next" id="next">CONTINUE <b>→</b></button>
+            </div>
+
+          </form>
+
+        </div>
+
+        <div id="resultPanel" class="hide">
+
+          <h2>Results</h2>
+
+          <div id="results"></div>
+
+          <form id="dvForm" class="dv" novalidate>
+
+            <div class="dv-title">DEPTH · DV</div>
+
+            <div id="dvFields"></div>
+
+            <button type="submit" class="next dv-btn">CALCULATE DV <b>→</b></button>
+
+          </form>
+
+          <button id="csv" class="export">EXPORT CSV</button>
+
+          <button id="restart" class="back restart">NEW CALCULATION</button>
+
+        </div>
+
+      </aside>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
